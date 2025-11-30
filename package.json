@@ -1,0 +1,29 @@
+{
+  "name": "web-arch",
+  "version": "1.0.0",
+  "description": "CLI tool to generate scalable folder architecture",
+  "bin": {
+    "web-arch": "bin/web-arch.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "esbuild ./src/cli/index.js --bundle --platform=node --target=node20 --outfile=dist/cli/index.js --format=cjs --log-level=info",
+    "dev": "ts-node src/cli/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "fs-extra": "^11.3.2"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.0",
+    "@types/node": "^20.19.25",
+    "esbuild": "^0.27.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
